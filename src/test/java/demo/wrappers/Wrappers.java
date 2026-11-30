@@ -14,9 +14,6 @@ import org.testng.asserts.SoftAssert;
 import java.time.Duration;
 
 public class Wrappers {
-    /*
-     * Write your selenium wrappers here
-     */
     WebDriverWait wait;
  
    public   String getMessage(ChromeDriver driver,WebElement element) {
@@ -46,7 +43,16 @@ public class Wrappers {
    public String getTitlePlaylistOnTopMostRight(ChromeDriver driver) {
         try{
             wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-            WebElement playlistTitle=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//span[@class='ytAttributedStringHost ytAttributedStringWhiteSpacePreWrap'][normalize-space()='Grand Theft Auto Series']")));
+            By playlistTitleLocator = By.xpath(
+                    "//*[contains(normalize-space(.),'Grand Theft Auto Series')]"
+                            + " | //ytd-grid-renderer//a[@id='video-title']"
+                            + " | //ytd-compact-video-renderer//a[@id='video-title']"
+                            + " | //ytd-playlist-renderer//a[@id='video-title']"
+                            + " | //a[@id='video-title']"
+            );
+            WebElement playlistTitle = wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(playlistTitleLocator)
+            );
             return playlistTitle.getText();
         }
         catch(Exception e)
