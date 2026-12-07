@@ -24,4 +24,5 @@ gradle-app.setting
 requirements.txt
 .vscode/
 venv/
-.DS_Store
+.DS_Storeassesment/
+*.log
