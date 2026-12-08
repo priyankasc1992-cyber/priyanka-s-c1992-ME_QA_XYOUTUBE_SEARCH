@@ -43,10 +43,12 @@ public class TestCases extends ExcelDataProvider { // Lets us read the data
         Assert.assertTrue(currentUrl.contains("youtube.com"), "Expected URL to contain youtube.com, got: " + currentUrl);
 
         By aboutLink = By.xpath("//a[normalize-space(.)='About' and contains(@href,'about')]");
+        ensureGuideExpanded(aboutLink);
+        String aboutLabel = getVisibleText(Wrappers.waitForVisibility(driver, aboutLink, DEFAULT_WAIT_SEC));
         openGuideItem(aboutLink, "https://about.youtube/");
 
         WebElement aboutMessage = Wrappers.waitForVisibility(driver, By.xpath("//main//p"), DEFAULT_WAIT_SEC);
-        System.out.println("About YouTube Message:\n" + aboutMessage.getText().trim());
+        System.out.println(aboutLabel + " YouTube Message:\n" + aboutMessage.getText().trim());
         System.out.println("End Test Case: testCase01");
     }
 
